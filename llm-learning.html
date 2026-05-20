@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大模型应用开发 - 学习路线</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --border: #334155;
+            --code-bg: #0d1117;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: radial-gradient(ellipse at top, #1e1b4b 0%, var(--bg) 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 1rem auto 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat .num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .hero-stat .label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            padding: 1rem 2rem;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .progress-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-pct {
+            font-weight: 700;
+            color: var(--success);
+            font-size: 0.9rem;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1.5rem 2rem;
+            background: var(--bg);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .section-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .badge-beginner { background: #10b981; color: white; }
+        .badge-intermediate { background: #f59e0b; color: white; }
+        .badge-advanced { background: #ef4444; color: white; }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            position: relative;
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .card.completed {
+            border-color: var(--success);
+        }
+
+        .card.completed::after {
+            content: '\2713';
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            color: var(--success);
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 0.4rem;
+            margin-top: 0.75rem;
+        }
+
+        .card-tag {
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            background: rgba(99,102,241,0.15);
+            color: var(--primary-light);
+        }
+
+        /* Detail Panel (Modal) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .modal-close:hover { color: var(--text); }
+
+        .modal h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal .level {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .modal .content-block {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal .content-block h3 {
+            font-size: 1rem;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal .content-block p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .modal .content-block ul {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .modal .content-block ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Code blocks in modal */
+        .code-block {
+            background: var(--code-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.75rem 0;
+            overflow-x: auto;
+            font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #e6edf3;
+            border: 1px solid var(--border);
+        }
+
+        .code-block .comment { color: #8b949e; }
+        .code-block .keyword { color: #ff7b72; }
+        .code-block .string { color: #a5d6ff; }
+        .code-block .func { color: #d2a8ff; }
+        .code-block .var { color: #79c0ff; }
+
+        .mark-btn {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+
+        .mark-btn.learn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .mark-btn.learn:hover {
+            background: var(--primary-dark);
+        }
+
+        .mark-btn.done {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Key Concepts */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .concept-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: default;
+        }
+
+        .concept-item:hover {
+            border-color: var(--primary-light);
+        }
+
+        .concept-item .emoji {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .concept-item .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .concept-item .brief {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Resource Links */
+        .resources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .resource-link:hover {
+            border-color: var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .resource-link .icon {
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { flex-wrap: wrap; gap: 1rem; }
+            .cards { grid-template-columns: 1fr; }
+            .concept-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-tabs { padding: 1rem; }
+            .content { padding: 1rem; }
+            .progress-section { padding: 0.75rem 1rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            animation: fadeInUp 0.5s ease both;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        .section:nth-child(5) { animation-delay: 0.4s; }
+        .section:nth-child(6) { animation-delay: 0.5s; }
+        .section:nth-child(7) { animation-delay: 0.6s; }
+
+        /* Search */
+        .search-box {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text);
+            font-size: 0.9rem;
+            width: 200px;
+            transition: all 0.2s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            width: 280px;
+        }
+
+        .search-box::placeholder {
+            color: var(--text-muted);
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1><span>大模型应用开发</span> 学习路线</h1>
+            <p>从 Prompt Engineering 到 Agent 构建，系统掌握 LLM 全栈应用开发核心技能</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="num">6</div>
+                    <div class="label">知识模块</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num">24</div>
+                    <div class="label">学习单元</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num">0%</div>
+                    <div class="label">已完成</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-section">
+        <span class="progress-label">学习进度</span>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-pct" id="progressPct">0%</span>
+        <input type="text" class="search-box" placeholder="搜索知识点..." id="searchBox">
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-tabs" id="navTabs">
+        <div class="nav-tab active" data-filter="all">全部</div>
+        <div class="nav-tab" data-filter="prompt">Prompt工程</div>
+        <div class="nav-tab" data-filter="rag">RAG</div>
+        <div class="nav-tab" data-filter="agent">Agent</div>
+        <div class="nav-tab" data-filter="framework">开发框架</div>
+        <div class="nav-tab" data-filter="vectordb">向量数据库</div>
+        <div class="nav-tab" data-filter="deploy">部署运维</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content" id="mainContent">
+
+        <!-- Module 1: Prompt Engineering -->
+        <div class="section" data-category="prompt">
+            <div class="section-header">
+                <div class="section-icon">&#9998;</div>
+                <div>
+                    <div class="section-title">Prompt Engineering</div>
+                    <div class="section-subtitle">提示词工程 — 与大模型对话的艺术</div>
+                </div>
+                <span class="section-badge badge-beginner">入门</span>
+            </div>
+            <div class="cards">
+                <div class="card" data-id="prompt-1" data-category="prompt">
+                    <div class="card-title">基础提示词设计</div>
+                    <div class="card-desc">理解 Prompt 的基本结构：指令、上下文、输出格式、示例</div>
+                    <div class="card-tags">
+                        <span class="card-tag">Zero-shot</span>
+                        <span class="card-tag">Few-shot</span>
+                        <span class="card-tag">CoT</span>
+                    </div>
+                </div>
+                <div class="card" data-id="prompt-2" data-category="prompt">
+                    <div class="card-title">Chain-of-Thought</div>
+                    <div class="card-desc">思维链推理：引导模型逐步思考，提升复杂问题求解能力</div>
+                    <div class="card-tags">
+                        <span class="card-tag">CoT</span>
+                        <span class="card-tag">推理</span>
+                    </div>
+                </div>
+                <div class="card" data-id="prompt-3" data-category="prompt">
+                    <div class="card-title">结构化输出控制</div>
+                    <div class="card-desc">JSON/XML/Markdown 格式约束，Function Calling 触发机制</div>
+                    <div class="card-tags">
+                        <span class="card-tag">JSON Mode</span>
+                        <span class="card-tag">Function Calling</span>
+                    </div>
+                </div>
+                <div class="card" data-id="prompt-4" data-category="prompt">
+                    <div class="card-title">高级 Prompt 技巧</div>
+                    <div class="card-desc">角色设定、自我反思、多轮对话策略、Prompt 模板化</div>
+                    <div class="card-tags">
+                        <span class="card-tag">角色扮演</span>
+                        <span class="card-tag">模板</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2: RAG -->
+        <div class="section" data-category="rag">
+            <div class="section-header">
+                <div class="section-icon">&#128218;</div>
+                <div>
+                    <div class="section-title">RAG 检索增强生成</div>
+                    <div class="section-subtitle">让大模型读懂你的私有数据</div>
+                </div>
+                <span class="section-badge badge-intermediate">中级</span>
+            </div>
+            <div class="cards">
+                <div class="card" data-id="rag-1" data-category="rag">
+                    <div class="card-title">RAG 架构原理</div>
+                    <div class="card-desc">理解 Retrieve-Generate 流程：索引 → 检索 → 增强 → 生成</div>
+                    <div class="card-tags">
+                        <span class="card-tag">架构</span>
+                        <span class="card-tag">流程</span>
+                    </div>
+                </div>
+                <div class="card" data-id="rag-2" data-category="rag">
+                    <div class="card-title">文档切分与索引</div>
+                    <div class="card-desc">Chunking 策略、语义切分、滑动窗口，Embedding 向量化</div>
+                    <div class="card-tags">
+                        <span class="card-tag">Chunking</span>
+                        <span class="card-tag">Embedding</span>
+                    </div>
+                </div>
+                <div class="card" data-id="rag-3" data-category="rag">
+                    <div class="card-title">检索策略优化</div>
+                    <div class="card-desc">混合检索（向量+关键词）、Re-ranking、Query 改写与扩展</div>
+                    <div class="card-tags">
+                        <span class="card-tag">混合检索</span>
+                        <span class="card-tag">Re-rank</span>
+                    </div>
+                </div>
+                <div class="card" data-id="rag-4" data-category="rag">
+                    <div class="card-title">RAG 评估与调优</div>
+                    <div class="card-desc">RAGAS 评估框架，召回率与忠实度指标，常见失败模式分析</div>
+                    <div class="card-tags">
+                        <span class="card-tag">评估</span>
+                        <span class="card-tag">调优</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3: Agent -->
+        <div class="section" data-category="agent">
+            <div class="section-header">
+                <div class="section-icon">&#129302;</div>
+                <div>
+                    <div class="section-title">Agent 智能体开发</div>
+                    <div class="section-subtitle">从工具调用到自主决策的进化之路</div>
+                </div>
+                <span class="section-badge badge-advanced">进阶</span>
+            </div>
+            <div class="cards">
+                <div class="card" data-id="agent-1" data-category="agent">
+                    <div class="card-title">Agent 基础架构</div>
+                    <div class="card-desc">ReAct 模式、Plan-Execute、Reflection 循环，LLM 作为推理引擎</div>
+                    <div class="card-tags">
+                        <span class="card-tag">ReAct</span>
+                        <span class="card-tag">架构</span>
+                    </div>
+                </div>
+                <div class="card" data-id="agent-2" data-category="agent">
+                    <div class="card-title">Tool Use & Function Calling</div>
+                    <div class="card-desc">工具定义与调用，API 集成，多工具编排策略</div>
+                    <div class="card-tags">
+                        <span class="card-tag">工具</span>
+                        <span class="card-tag">API</span>
+                    </div>
+                </div>
+                <div class="card" data-id="agent-3" data-category="agent">
+                    <div class="card-title">Multi-Agent 协作</div>
+                    <div class="card-desc">多智能体通信、任务分配、CrewAI / AutoGen 协作模式</div>
+                    <div class="card-tags">
+                        <span class="card-tag">多智能体</span>
+                        <span class="card-tag">协作</span>
+                    </div>
+                </div>
+                <div class="card" data-id="agent-4" data-category="agent">
+                    <div class="card-title">Agent 安全与护栏</div>
+                    <div class="card-desc">权限控制、输出过滤、循环检测、人类监督机制</div>
+                    <div class="card-tags">
+                        <span class="card-tag">安全</span>
+                        <span class="card-tag">护栏</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 4: Framework -->
+        <div class="section" data-category="framework">
+            <div class="section-header">
+                <div class="section-icon">&#128736;</div>
+                <div>
+                    <div class="section-title">开发框架</div>
+                    <div class="section-subtitle">LangChain / LlamaIndex / Dify — 快速构建应用的利器</div>
+                </div>
+                <span class="section-badge badge-intermediate">中级</span>
+            </div>
+            <div class="cards">
+                <div class="card" data-id="fw-1" data-category="framework">
+                    <div class="card-title">LangChain 核心概念</div>
+                    <div class="card-desc">Chain、Agent、Memory、Tool、Callback，LCEL 表达式语法</div>
+                    <div class="card-tags">
+                        <span class="card-tag">LangChain</span>
+                        <span class="card-tag">LCEL</span>
+                    </div>
+                </div>
+                <div class="card" data-id="fw-2" data-category="framework">
+                    <div class="card-title">LlamaIndex 数据框架</div>
+                    <div class="card-desc">数据连接器、索引构建、查询引擎、RAG Pipeline 最佳实践</div>
+                    <div class="card-tags">
+                        <span class="card-tag">LlamaIndex</span>
+                        <span class="card-tag">RAG</span>
+                    </div>
+                </div>
+                <div class="card" data-id="fw-3" data-category="framework">
+                    <div class="card-title">Dify 低代码平台</div>
+                    <div class="card-desc">可视化 Workflow 编排、Agent 配置、API 一键发布</div>
+                    <div class="card-tags">
+                        <span class="card-tag">Dify</span>
+                        <span class="card-tag">低代码</span>
+                    </div>
+                </div>
+                <div class="card" data-id="fw-4" data-category="framework">
+                    <div class="card-title">框架选型与对比</div>
+                    <div class="card-desc">各框架优劣分析、适用场景、生产级项目如何选择技术栈</div>
+                    <div class="card-tags">
+                        <span class="card-tag">选型</span>
+                        <span class="card-tag">对比</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 5: Vector DB -->
+        <div class="section" data-category="vectordb">
+            <div class="section-header">
+                <div class="section-icon">&#128451;</div>
+                <div>
+                    <div class="section-title">向量数据库</div>
+                    <div class="section-subtitle">语义检索的存储引擎 — Milvus / Pinecone / Chroma</div>
+                </div>
+                <span class="section-badge badge-intermediate">中级</span>
+            </div>
+            <div class="cards">
+                <div class="card" data-id="vdb-1" data-category="vectordb">
+                    <div class="card-title">向量数据库原理</div>
+                    <div class="card-desc">Embedding 空间、相似度度量（余弦/L2/内积）、索引算法（HNSW/IVF）</div>
+                    <div class="card-tags">
+                        <span class="card-tag">原理</span>
+                        <span class="card-tag">HNSW</span>
+                    </div>
+                </div>
+                <div class="card" data-id="vdb-2" data-category="vectordb">
+                    <div class="card-title">Milvus 实战</div>
+                    <div class="card-desc">Collection 管理、数据插入、混合搜索、分布式部署</div>
+                    <div class="card-tags">
+                        <span class="card-tag">Milvus</span>
+                        <span class="card-tag">实战</span>
+                    </div>
+                </div>
+                <div class="card" data-id="vdb-3" data-category="vectordb">
+                    <div class="card-title">Chroma / Pinecone</div>
+                    <div class="card-desc">轻量级本地方案 vs 云托管服务，快速入门与性能对比</div>
+                    <div class="card-tags">
+                        <span class="card-tag">Chroma</span>
+                        <span class="card-tag">Pinecone</span>
+                    </div>
+                </div>
+                <div class="card" data-id="vdb-4" data-category="vectordb">
+                    <div class="card-title">Embedding 模型选型</div>
+                    <div class="card-desc">OpenAI / BGE / M3E / Jina，多语言支持，维度与性能权衡</div>
+                    <div class="card-tags">
+                        <span class="card-tag">Embedding</span>
+                        <span class="card-tag">选型</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 6: Deploy -->
+        <div class="section" data-category="deploy">
+            <div class="section-header">
+                <div class="section-icon">&#9881;</div>
+                <div>
+                    <div class="section-title">部署与运维</div>
+                    <div class="section-subtitle">从开发到上线 — 生产级 LLM 应用交付</div>
+                </div>
+                <span class="section-badge badge-advanced">进阶</span>
+            </div>
+            <div class="cards">
+                <div class="card" data-id="deploy-1" data-category="deploy">
+                    <div class="card-title">API 服务搭建</div>
+                    <div class="card-desc">FastAPI 封装 LLM 调用，流式输出 SSE，异步并发处理</div>
+                    <div class="card-tags">
+                        <span class="card-tag">FastAPI</span>
+                        <span class="card-tag">SSE</span>
+                    </div>
+                </div>
+                <div class="card" data-id="deploy-2" data-category="deploy">
+                    <div class="card-title">成本与延迟优化</div>
+                    <div class="card-desc">Token 计费分析、缓存策略、批处理、模型路由（大小模型协同）</div>
+                    <div class="card-tags">
+                        <span class="card-tag">成本</span>
+                        <span class="card-tag">延迟</span>
+                    </div>
+                </div>
+                <div class="card" data-id="deploy-3" data-category="deploy">
+                    <div class="card-title">可观测性与监控</div>
+                    <div class="card-desc">LangSmith / LangFuse 追踪，日志分析，质量监控告警</div>
+                    <div class="card-tags">
+                        <span class="card-tag">监控</span>
+                        <span class="card-tag">LangSmith</span>
+                    </div>
+                </div>
+                <div class="card" data-id="deploy-4" data-category="deploy">
+                    <div class="card-title">安全与合规</div>
+                    <div class="card-desc">Prompt Injection 防御、数据隐私、内容过滤、审计日志</div>
+                    <div class="card-tags">
+                        <span class="card-tag">安全</span>
+                        <span class="card-tag">合规</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Concepts Overview -->
+        <div class="section" data-category="all">
+            <div class="section-header">
+                <div class="section-icon">&#128161;</div>
+                <div>
+                    <div class="section-title">核心概念速览</div>
+                    <div class="section-subtitle">大模型应用开发的关键术语一览</div>
+                </div>
+            </div>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <div class="emoji">&#128172;</div>
+                    <div class="name">Prompt</div>
+                    <div class="brief">用户输入的指令文本</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#127919;</div>
+                    <div class="name">Completion</div>
+                    <div class="brief">模型生成的回复</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#128202;</div>
+                    <div class="name">Token</div>
+                    <div class="brief">文本的最小计费单位</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#128274;</div>
+                    <div class="name">Embedding</div>
+                    <div class="brief">文本的向量表示</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#128269;</div>
+                    <div class="name">Retrieval</div>
+                    <div class="brief">从知识库中查找相关内容</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#129514;</div>
+                    <div class="name">Fine-tuning</div>
+                    <div class="brief">在特定数据上调整模型</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#128295;</div>
+                    <div class="name">Function Calling</div>
+                    <div class="brief">模型调用外部工具</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#128640;</div>
+                    <div class="name">Streaming</div>
+                    <div class="brief">逐步返回生成内容</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#128203;</div>
+                    <div class="name">Context Window</div>
+                    <div class="brief">模型一次能处理的最大文本</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#128272;</div>
+                    <div class="name">Temperature</div>
+                    <div class="brief">控制输出随机性的参数</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#128200;</div>
+                    <div class="name">RAG</div>
+                    <div class="brief">检索增强生成</div>
+                </div>
+                <div class="concept-item">
+                    <div class="emoji">&#129302;</div>
+                    <div class="name">Agent</div>
+                    <div class="brief">自主决策的智能体</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommended Resources -->
+        <div class="section" data-category="all">
+            <div class="section-header">
+                <div class="section-icon">&#128214;</div>
+                <div>
+                    <div class="section-title">推荐学习资源</div>
+                    <div class="section-subtitle">精选文档、课程与开源项目</div>
+                </div>
+            </div>
+            <div class="resources">
+                <div class="resource-link" onclick="window.open('https://python.langchain.com/docs/','_blank')">
+                    <span class="icon">&#128279;</span> LangChain 官方文档
+                </div>
+                <div class="resource-link" onclick="window.open('https://docs.llamaindex.ai/','_blank')">
+                    <span class="icon">&#128279;</span> LlamaIndex 官方文档
+                </div>
+                <div class="resource-link" onclick="window.open('https://docs.dify.ai/','_blank')">
+                    <span class="icon">&#128279;</span> Dify 官方文档
+                </div>
+                <div class="resource-link" onclick="window.open('https://platform.openai.com/docs/','_blank')">
+                    <span class="icon">&#128279;</span> OpenAI API 文档
+                </div>
+                <div class="resource-link" onclick="window.open('https://docs.anthropic.com/','_blank')">
+                    <span class="icon">&#128279;</span> Anthropic Claude 文档
+                </div>
+                <div class="resource-link" onclick="window.open('https://milvus.io/docs/','_blank')">
+                    <span class="icon">&#128279;</span> Milvus 文档
+                </div>
+                <div class="resource-link" onclick="window.open('https://www.deeplearning.ai/','_blank')">
+                    <span class="icon">&#127891;</span> DeepLearning.AI 课程
+                </div>
+                <div class="resource-link" onclick="window.open('https://github.com/langchain-ai','_blank')">
+                    <span class="icon">&#128187;</span> LangChain GitHub
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>大模型应用开发学习路线 &copy; 2026 &mdash; 持续更新中</p>
+        <p style="margin-top:0.5rem;">学习进度保存在浏览器本地，关闭页面不会丢失</p>
+    </footer>
+
+    <script>
+    // ===== Knowledge Detail Data =====
+    const knowledgeData = {
+        'prompt-1': {
+            title: '基础提示词设计',
+            level: '入门',
+            blocks: [
+                { heading: '核心概念', text: '一个高质量的 Prompt 通常包含以下要素：' },
+                { heading: '', list: ['指令 (Instruction) — 你希望模型做什么', '上下文 (Context) — 补充背景信息', '输出格式 (Output Format) — 指定回复的结构', '示例 (Examples) — Few-shot 示范期望行为'] },
+                { heading: 'Zero-shot vs Few-shot', text: 'Zero-shot 不提供示例，直接给出指令；Few-shot 在 Prompt 中嵌入若干示例，引导模型按期望风格输出。Few-shot 在格式控制和风格模仿场景中效果显著。' },
+                { heading: '示例代码', code: `<span class="comment"># Few-shot Prompt 示例</span>\n<span class="var">prompt</span> = <span class="string">"""将以下产品描述转为结构化JSON。\n\n示例:\n输入: 黑色无线鼠标，续航30小时\n输出: {"name":"无线鼠标","color":"黑色","battery":"30h"}\n\n输入: 蓝色机械键盘，RGB背光\n输出:"""</span>\n\n<span class="var">response</span> = <span class="func">client.chat.completions.create</span>(\n    model=<span class="string">"gpt-4"</span>,\n    messages=[{<span class="string">"role"</span>:<span class="string">"user"</span>,<span class="string">"content"</span>:<span class="var">prompt</span>}]\n)` },
+            ]
+        },
+        'prompt-2': {
+            title: 'Chain-of-Thought (思维链)',
+            level: '入门',
+            blocks: [
+                { heading: '原理', text: 'CoT 要求模型在给出最终答案前先展示推理步骤。这显著提升了数学计算、逻辑推理、多步骤决策等复杂任务的准确率。' },
+                { heading: '触发方式', list: ['显式指令："请一步步思考"', '隐式触发：给出带推理过程的示例', 'Auto-CoT：让模型自动生成推理链'] },
+                { heading: '示例代码', code: `<span class="comment"># Chain-of-Thought Prompt</span>\n<span class="var">prompt</span> = <span class="string">"""一个商店有23个苹果，卖了15个，又进货了8个。\n请一步步计算现在有多少苹果。\n\n思考过程："""</span>\n\n<span class="comment"># 输出会先展示推理步骤，再给出最终答案</span>` },
+            ]
+        },
+        'prompt-3': {
+            title: '结构化输出控制',
+            level: '中级',
+            blocks: [
+                { heading: 'JSON Mode', text: '指定 model 参数启用 JSON 输出模式，确保模型返回合法 JSON。适用于 API 集成、数据提取等需要确定性格式的场景。' },
+                { heading: 'Function Calling', text: '通过预定义函数 schema，让模型识别何时调用外部工具。这是 Agent 开发的基础能力，模型输出结构化的函数名和参数。' },
+                { heading: '示例代码', code: `<span class="comment"># Function Calling 示例</span>\n<span class="var">tools</span> = [\n    {\n        <span class="string">"type"</span>: <span class="string">"function"</span>,\n        <span class="string">"function"</span>: {\n            <span class="string">"name"</span>: <span class="string">"get_weather"</span>,\n            <span class="string">"description"</span>: <span class="string">"获取城市天气"</span>,\n            <span class="string">"parameters"</span>: {\n                <span class="string">"type"</span>: <span class="string">"object"</span>,\n                <span class="string">"properties"</span>: {\n                    <span class="string">"city"</span>: {<span class="string">"type"</span>:<span class="string">"string"</span>}\n                }\n            }\n        }\n    }\n]\n\n<span class="var">response</span> = <span class="func">client.chat.completions.create</span>(\n    model=<span class="string">"gpt-4"</span>,\n    messages=<span class="var">messages</span>,\n    tools=<span class="var">tools</span>\n)` },
+            ]
+        },
+        'prompt-4': {
+            title: '高级 Prompt 技巧',
+            level: '中级',
+            blocks: [
+                { heading: '角色设定', text: '赋予模型专业身份（如"你是一位资深数据分析师"），显著提升领域内回答的专业性和深度。' },
+                { heading: '自我反思', text: '让模型审查自己的输出："请检查上面的回答是否有错误"，利用模型的自我纠错能力提升质量。' },
+                { heading: 'Prompt 模板化', text: '使用模板变量将 Prompt 结构化，便于复用和批量调用。LangChain 的 PromptTemplate 就是这一思想的框架化实现。' },
+                { heading: '示例代码', code: `<span class="comment"># Prompt 模板化示例</span>\n<span class="keyword">from</span> langchain.prompts <span class="keyword">import</span> PromptTemplate\n\n<span class="var">template</span> = PromptTemplate(\n    template=<span class="string">"你是一位{role}。请{task}以下内容：\\n{content}"</span>,\n    input_variables=[<span class="string">"role"</span>, <span class="string">"task"</span>, <span class="string">"content"</span>]\n)\n\n<span class="var">prompt</span> = <span class="var">template</span>.<span class="func">format</span>(\n    role=<span class="string">"Python专家"</span>,\n    task=<span class="string">"优化"</span>,\n    content=<span class="string">"def foo(): pass"</span>\n)` },
+            ]
+        },
+        'rag-1': {
+            title: 'RAG 架构原理',
+            level: '中级',
+            blocks: [
+                { heading: '为什么需要 RAG', text: '大模型存在知识滞后、幻觉、私有数据不可达等问题。RAG 通过在生成前注入检索到的真实数据，显著缓解这些问题。' },
+                { heading: '核心流程', list: ['Index — 文档切分 → Embedding → 存入向量库', 'Retrieve — 用户问题 → Embedding → 相似度检索', 'Augment — 将检索结果作为上下文拼入 Prompt', 'Generate — LLM 基于增强上下文生成回答'] },
+                { heading: '架构图', code: `<span class="comment">用户问题</span>\n    │\n    ▼\n<span class="func">Embedding</span> ──→ <span class="func">向量检索</span> ──→ <span class="func">Re-rank</span>\n    │                          │\n    │                          ▼\n    │                   <span class="func">检索结果</span>\n    │                          │\n    ▼                          ▼\n<span class="func">Prompt 组装</span> ──→ <span class="func">LLM 生成</span> ──→ <span class="func">回答</span>` },
+            ]
+        },
+        'rag-2': {
+            title: '文档切分与索引',
+            level: '中级',
+            blocks: [
+                { heading: 'Chunking 策略', list: ['固定长度切分：简单但可能截断语义', '语义切分：按段落/句子边界，保留完整语义', '递归切分：LangChain 的 RecursiveCharacterTextSplitter', '滑动窗口：重叠区域确保上下文连续性'] },
+                { heading: 'Embedding 向量化', text: '将文本片段通过 Embedding 模型转为高维向量。OpenAI text-embedding-3-small、BGE-large-zh 是常用选择。中文场景推荐 BGE 系列模型。' },
+                { heading: '示例代码', code: `<span class="keyword">from</span> langchain.text_splitter <span class="keyword">import</span> RecursiveCharacterTextSplitter\n\n<span class="var">splitter</span> = RecursiveCharacterTextSplitter(\n    chunk_size=<span class="var">500</span>,\n    chunk_overlap=<span class="var">50</span>,\n    separators=[<span class="string">"\\n\\n"</span>, <span class="string">"\\n"</span>, <span class="string">"。"</span>, <span class="string">" "</span>]\n)\n\n<span class="var">chunks</span> = <span class="var">splitter</span>.<span class="func">split_text</span>(<span class="var">document</span>)` },
+            ]
+        },
+        'rag-3': {
+            title: '检索策略优化',
+            level: '进阶',
+            blocks: [
+                { heading: '混合检索', text: '纯向量检索擅长语义匹配但可能遗漏关键词精确匹配。混合检索同时使用向量检索和 BM25 关键词检索，取两者交集或合并排序。' },
+                { heading: 'Re-ranking', text: '初检索返回较多候选，再用 Cross-encoder 模型（如 Cohere Rerank、BGE-reranker）对候选做精细排序，提升最终召回质量。' },
+                { heading: 'Query 改写', list: ['Query Expansion：将原问题扩展为多个子问题', 'HyDE：先用模型生成假设性答案，再用该答案去检索', 'Step-back Prompting：先问更宏观的上层问题'] },
+            ]
+        },
+        'rag-4': {
+            title: 'RAG 评估与调优',
+            level: '进阶',
+            blocks: [
+                { heading: 'RAGAS 评估框架', text: 'RAGAS (Retrieval Augmented Generation Assessment) 提供四大核心指标来量化评估 RAG 系统质量：' },
+                { heading: '核心指标', list: ['Context Precision — 检索内容是否相关', 'Context Recall — 是否检索到了所有必要信息', 'Faithfulness — 生成内容是否忠实于检索内容（防幻觉）', 'Answer Relevancy — 回答是否切中用户问题'] },
+                { heading: '常见失败模式', list: ['检索不到相关内容 → 需优化 Chunking 或 Embedding', '检索到了但没用上 → 需优化 Prompt 的上下文引用指令', '生成内容与检索矛盾 → 需加强 Faithfulness 检查'] },
+            ]
+        },
+        'agent-1': {
+            title: 'Agent 基础架构',
+            level: '进阶',
+            blocks: [
+                { heading: '核心思想', text: 'Agent = LLM 作为推理引擎 + 工具集 + 记忆 + 执行循环。模型不再只是回答问题，而是自主规划、调用工具、观察结果、继续决策。' },
+                { heading: 'ReAct 模式', list: ['Thought: 推理当前状况', 'Action: 选择并执行一个工具', 'Observation: 观察工具返回结果', '循环直到得出最终答案'] },
+                { heading: 'Plan-Execute', text: '先整体规划任务步骤，再逐步执行。适合复杂多步骤任务，比 ReAct 的逐步推理更高效。' },
+                { heading: '架构代码', code: `<span class="keyword">from</span> langchain.agents <span class="keyword">import</span> create_react_agent\n\n<span class="var">agent</span> = <span class="func">create_react_agent</span>(\n    llm=<span class="var">llm</span>,\n    tools=<span class="var">tools</span>,\n    prompt=<span class="var">react_prompt</span>\n)\n\n<span class="var">result</span> = <span class="func">agent.invoke</span>({\n    <span class="string">"input"</span>: <span class="string">"北京今天的天气如何？"</span>\n})` },
+            ]
+        },
+        'agent-2': {
+            title: 'Tool Use & Function Calling',
+            level: '中级',
+            blocks: [
+                { heading: '工具定义', text: '每个工具需要清晰定义：名称、描述、参数 schema。好的描述帮助模型准确判断何时调用该工具。' },
+                { heading: '调用流程', list: ['用户提问 → 模型判断是否需要工具', '模型输出 function_call（工具名+参数）', '执行层调用实际 API/函数', '将结果喂回模型继续推理'] },
+                { heading: '示例代码', code: `<span class="keyword">from</span> langchain.tools <span class="keyword">import</span> tool\n\n<span class="keyword">@tool</span>\n<span class="keyword">def</span> <span class="func">search_web</span>(query: <span class="var">str</span>) -> <span class="var">str</span>:\n    <span class="string">"""搜索互联网获取最新信息"""</span>\n    <span class="keyword">return</span> <span class="func">search_api</span>(query)\n\n<span class="keyword">@tool</span>\n<span class="keyword">def</span> <span class="func">calculator</span>(expression: <span class="var">str</span>) -> <span class="var">float</span>:\n    <span class="string">"""计算数学表达式"""</span>\n    <span class="keyword">return</span> <span class="func">eval</span>(expression)` },
+            ]
+        },
+        'agent-3': {
+            title: 'Multi-Agent 协作',
+            level: '进阶',
+            blocks: [
+                { heading: '协作模式', text: '多个 Agent 各有专长，通过消息传递协同完成复杂任务。常见模式：分工协作、讨论辩论、层级管理。' },
+                { heading: '主流框架', list: ['AutoGen (Microsoft) — 多 Agent 对话式协作', 'CrewAI — 角色+任务+工具的团队编排', 'LangGraph — 图结构的状态驱动多 Agent 流程'] },
+                { heading: '示例代码', code: `<span class="keyword">from</span> crewai <span class="keyword">import</span> Agent, Task, Crew\n\n<span class="var">researcher</span> = Agent(\n    role=<span class="string">"研究员"</span>,\n    goal=<span class="string">"搜集最新技术资料"</span>,\n    tools=[<span class="func">search_web</span>]\n)\n\n<span class="var">writer</span> = Agent(\n    role=<span class="string">"技术作者"</span>,\n    goal=<span class="string">"撰写高质量文章"</span>\n)\n\n<span class="var">crew</span> = Crew(\n    agents=[<span class="var">researcher</span>, <span class="var">writer</span>],\n    tasks=[<span class="var">task1</span>, <span class="var">task2</span>]\n)` },
+            ]
+        },
+        'agent-4': {
+            title: 'Agent 安全与护栏',
+            level: '进阶',
+            blocks: [
+                { heading: '风险点', list: ['Prompt Injection — 恶意输入操控 Agent 行为', '无限循环 — Agent 陷入死循环调用', '权限越界 — 调用了不该调用的工具', '数据泄露 — Agent 将敏感信息输出给外部 API'] },
+                { heading: '防护策略', list: ['输入过滤：检测并拦截可疑 Prompt', '权限白名单：限制可调用的工具和 API', '循环检测：设置最大迭代次数', '人类审核：关键操作需人工确认'] },
+                { heading: '代码实现', code: `<span class="comment"># LangChain Guardrails 示例</span>\n<span class="keyword">from</span> langchain.experimental <span class="keyword">import</span> SafeAgent\n\n<span class="var">agent</span> = <span class="func">SafeAgent</span>(\n    llm=<span class="var">llm</span>,\n    tools=<span class="var">tools</span>,\n    max_iterations=<span class="var">10</span>,  <span class="comment"># 防止无限循环</span>\n    allowed_tools=[<span class="string">"search"</span>, <span class="string">"calculator"</span>]  <span class="comment"># 工具白名单</span>\n)` },
+            ]
+        },
+        'fw-1': {
+            title: 'LangChain 核心概念',
+            level: '中级',
+            blocks: [
+                { heading: '六大核心组件', list: ['Model I/O — 与 LLM 的交互接口', 'Retrieval — 数据检索与 RAG 支持', 'Chains — 多步骤调用链编排', 'Agents — 自主决策与工具调用', 'Memory — 对话历史与状态管理', 'Callbacks — 追踪与日志钩子'] },
+                { heading: 'LCEL 表达式', text: 'LangChain Expression Language (LCEL) 用 | 管道语法串联组件，使 Chain 定义简洁直观：prompt | llm | output_parser' },
+                { heading: '示例代码', code: `<span class="keyword">from</span> langchain_core.output_parsers <span class="keyword">import</span> StrOutputParser\n<span class="keyword">from</span> langchain_core.prompts <span class="keyword">import</span> ChatPromptTemplate\n\n<span class="var">chain</span> = <span class="var">prompt</span> | <span class="var">llm</span> | <span class="func">StrOutputParser</span>()\n\n<span class="var">result</span> = <span class="func">chain.invoke</span>({<span class="string">"topic"</span>: <span class="string">"AI"</span>})` },
+            ]
+        },
+        'fw-2': {
+            title: 'LlamaIndex 数据框架',
+            level: '中级',
+            blocks: [
+                { heading: '定位', text: 'LlamaIndex 专注于"数据连接"层 — 将各种数据源高效接入 LLM 应用。与 LangChain 的通用编排定位形成互补。' },
+                { heading: '核心组件', list: ['Data Connectors — 数据源接入器（PDF、网页、数据库等）', 'Index — 索引构建（向量索引、树索引、关键词索引）', 'Query Engine — 查询引擎（子问题查询、路由查询）', 'Chat Engine — 对话引擎（带记忆的连续对话）'] },
+                { heading: '示例代码', code: `<span class="keyword">from</span> llama_index.core <span class="keyword">import</span> VectorStoreIndex, SimpleDirectoryReader\n\n<span class="var">documents</span> = <span class="func">SimpleDirectoryReader</span>(<span class="string">"./data"</span>).<span class="func">load_data</span>()\n<span class="var">index</span> = <span class="func">VectorStoreIndex</span>.<span class="func">from_documents</span>(<span class="var">documents</span>)\n<span class="var">query_engine</span> = <span class="var">index</span>.<span class="func">as_query_engine</span>()\n\n<span class="var">response</span> = <span class="func">query_engine.query</span>(<span class="string">"什么是RAG？"</span>)` },
+            ]
+        },
+        'fw-3': {
+            title: 'Dify 低代码平台',
+            level: '入门',
+            blocks: [
+                { heading: '定位', text: 'Dify 是开源的 LLM 应用开发平台，提供可视化 Workflow 编辑器、Agent 配置界面和 API 一键发布能力，适合快速原型和非硬核开发者。' },
+                { heading: '核心功能', list: ['可视化 Workflow — 拖拽编排 RAG / Agent 流程', '知识库管理 — 一键上传文档构建向量索引', 'Agent 配置 — 选择模型、设定工具、调整参数', 'API 发布 — 一行代码将 Workflow 变为 REST API'] },
+            ]
+        },
+        'fw-4': {
+            title: '框架选型与对比',
+            level: '中级',
+            blocks: [
+                { heading: '对比维度', text: '选择框架需要根据项目需求权衡：' },
+                { heading: '选型建议', list: ['LangChain — 通用编排，生态最广，适合需要灵活定制的中大型项目', 'LlamaIndex — RAG 专精，数据接入能力最强，适合知识密集型应用', 'Dify — 低代码快速搭建，适合原型验证和非开发者', '自建方案 — 完全控制，适合有强定制需求且团队技术实力强的项目'] },
+                { heading: '生产建议', text: '生产级项目建议 LangChain/LlamaIndex + 自定义封装，而非完全依赖框架。理解框架原理后做适度抽象，避免框架升级时大面积重构。' },
+            ]
+        },
+        'vdb-1': {
+            title: '向量数据库原理',
+            level: '中级',
+            blocks: [
+                { heading: 'Embedding 空间', text: '文本经 Embedding 模型映射到高维向量空间（通常 768~3072 维）。语义相近的文本在空间中距离也相近，这是语义检索的基础。' },
+                { heading: '相似度度量', list: ['余弦相似度 (Cosine) — 最常用，衡量方向一致性', '欧氏距离 (L2) — 衡量绝对距离', '内积 (Dot Product) — 与余弦等价当向量归一化时'] },
+                { heading: '索引算法', list: ['HNSW — 层级可导航小世界图，查询快、构建慢', 'IVF — 倒排文件索引，分区检索，适合大规模数据', 'Flat — 暴力搜索，精度最高但速度慢'] },
+            ]
+        },
+        'vdb-2': {
+            title: 'Milvus 实战',
+            level: '进阶',
+            blocks: [
+                { heading: '核心概念', list: ['Collection — 类似数据库表，存储向量+元数据', 'Partition — Collection 内分区，加速查询', 'Index — 在 Collection 上构建的检索索引', 'Search / Query — 向量相似搜索与标量过滤查询'] },
+                { heading: '示例代码', code: `<span class="keyword">from</span> pymilvus <span class="keyword">import</span> MilvusClient\n\n<span class="var">client</span> = <span class="func">MilvusClient</span>(<span class="string">"milvus.db"</span>)\n<span class="var">client</span>.<span class="func">create_collection</span>(\n    collection_name=<span class="string">"docs"</span>,\n    dimension=<span class="var">768</span>\n)\n\n<span class="var">client</span>.<span class="func">insert</span>(\n    collection_name=<span class="string">"docs"</span>,\n    data=<span class="var">vectors</span>\n)\n\n<span class="var">results</span> = <span class="var">client</span>.<span class="func">search</span>(\n    collection_name=<span class="string">"docs"</span>,\n    data=[<span class="var">query_vector</span>],\n    limit=<span class="var">5</span>\n)` },
+            ]
+        },
+        'vdb-3': {
+            title: 'Chroma / Pinecone',
+            level: '入门',
+            blocks: [
+                { heading: 'Chroma', text: '轻量级嵌入式向量数据库，适合本地开发和原型验证。支持 Python/JS SDK，数据持久化到本地文件。' },
+                { heading: 'Pinecone', text: '全托管云向量数据库，零运维、自动扩展。适合生产环境快速上线，但费用随数据量增长。' },
+                { heading: '选型建议', list: ['开发/原型 → Chroma（零成本、本地运行）', '生产小规模 → Pinecone（省运维、起步快）', '生产大规模 → Milvus（开源可控、高性能分布式）'] },
+            ]
+        },
+        'vdb-4': {
+            title: 'Embedding 模型选型',
+            level: '中级',
+            blocks: [
+                { heading: '主流模型', list: ['OpenAI text-embedding-3-small/large — 英文强，中文尚可', 'BGE-large-zh-v1.5 — 中文场景首选，开源', 'M3E-large — 中文多任务优化', 'Jina-embeddings-v2 — 8192 token 长文本支持', 'Cohere embed-v3 — 多语言，搜索优化'] },
+                { heading: '选型维度', text: '根据语言需求（中文/英文/多语言）、维度偏好（精度vs存储）、部署方式（API/本地）和成本预算综合选择。' },
+                { heading: '示例代码', code: `<span class="keyword">from</span> langchain.embeddings <span class="keyword">import</span> HuggingFaceEmbeddings\n\n<span class="var">embeddings</span> = <span class="func">HuggingFaceEmbeddings</span>(\n    model_name=<span class="string">"BAAI/bge-large-zh-v1.5"</span>\n)\n\n<span class="var">vector</span> = <span class="var">embeddings</span>.<span class="func">embed_query</span>(<span class="string">"什么是大模型"</span>)` },
+            ]
+        },
+        'deploy-1': {
+            title: 'API 服务搭建',
+            level: '中级',
+            blocks: [
+                { heading: 'FastAPI 封装', text: '用 FastAPI 搭建 LLM API 服务是最常见的方案。支持异步、自动文档、中间件扩展。' },
+                { heading: '流式输出 SSE', text: 'LLM 生成耗时长，Server-Sent Events (SSE) 让前端逐步接收生成内容，大幅改善用户体验。' },
+                { heading: '示例代码', code: `<span class="keyword">from</span> fastapi <span class="keyword">import</span> FastAPI\n<span class="keyword">from</span> fastapi.responses <span class="keyword">import</span> StreamingResponse\n\n<span class="var">app</span> = <span class="func">FastAPI</span>()\n\n<span class="keyword">@app.post</span>(<span class="string">"/chat"</span>)\n<span class="keyword">async def</span> <span class="func">chat</span>(request: <span class="var">ChatRequest</span>):\n    <span class="keyword">async def</span> <span class="func">stream</span>():\n        <span class="keyword">for</span> chunk <span class="keyword">in</span> <span class="var">llm</span>.<span class="func">stream</span>(<span class="var">request</span>.message):\n            <span class="keyword">yield</span> f<span class="string">"data: {chunk}\\n\\n"</span>\n    <span class="keyword">return</span> <span class="func">StreamingResponse</span>(<span class="func">stream</span>(), media_type=<span class="string">"text/event-stream"</span>)` },
+            ]
+        },
+        'deploy-2': {
+            title: '成本与延迟优化',
+            level: '进阶',
+            blocks: [
+                { heading: 'Token 计费', text: 'GPT-4 级别模型约 $0.03/1K input token，频繁调用成本高昂。需要从 Prompt 精简、缓存、模型路由三个方向优化。' },
+                { heading: '缓存策略', list: ['语义缓存 — 相似问题命中缓存（需 Embedding + 向量库）', '精确缓存 — 完全相同问题命中缓存（Redis 即可）', 'Prompt 缩减 — 用 System Cache 避免重复发送长前缀'] },
+                { heading: '模型路由', text: '简单任务用 GPT-3.5/Haiku（快+便宜），复杂任务才路由到 GPT-4/Opus。通过分类器或规则判断任务难度自动路由。' },
+            ]
+        },
+        'deploy-3': {
+            title: '可观测性与监控',
+            level: '进阶',
+            blocks: [
+                { heading: '为什么需要追踪', text: 'LLM 应用是非确定性的，每次调用结果可能不同。必须追踪每步输入/输出/耗时，才能定位质量问题。' },
+                { heading: '工具选择', list: ['LangSmith — LangChain 官方追踪平台', 'LangFuse — 开源替代，支持任何框架', 'Helicone — API 代理层，零代码接入'] },
+                { heading: '监控指标', list: ['Token 使用量 — 成本控制', '响应延迟 — 用户体验', '输出质量评分 — 定期抽样人工评估', '错误率 — API 失败与超时'] },
+            ]
+        },
+        'deploy-4': {
+            title: '安全与合规',
+            level: '进阶',
+            blocks: [
+                { heading: 'Prompt Injection', text: '恶意用户在输入中嵌入指令，试图操控模型绕过安全约束。这是 LLM 应用面临的最严重安全威胁之一。' },
+                { heading: '防护手段', list: ['输入过滤 — 检测已知攻击模式', '分隔符 — 用明确标记区分用户输入与系统指令', '多层防御 — 过滤 + 检测 + 输出审查组合', '人类审核 — 高风险操作需人工确认'] },
+                { heading: '合规要点', list: ['数据隐私 — 不将敏感数据发送到第三方 API', '内容过滤 — 检测并阻止有害输出', '审计日志 — 记录所有调用以便追溯'] },
+            ]
+        },
+    };
+
+    // ===== Progress Management =====
+    const STORAGE_KEY = 'llm-learning-progress';
+
+    function loadProgress() {
+        try {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : {};
+        } catch { return {}; }
+    }
+
+    function saveProgress(progress) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function updateProgressUI() {
+        const progress = loadProgress();
+        const allCards = document.querySelectorAll('.card[data-id]');
+        const completed = Object.values(progress).filter(v => v === true).length;
+        const total = allCards.length;
+        const pct = total > 0 ? Math.round(completed / total * 100) : 0;
+
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressPct').textContent = pct + '%';
+
+        // Update hero stat
+        const heroStatNums = document.querySelectorAll('.hero-stat .num');
+        if (heroStatNums[2]) heroStatNums[2].textContent = pct + '%';
+
+        // Mark completed cards
+        allCards.forEach(card => {
+            const id = card.dataset.id;
+            if (progress[id]) {
+                card.classList.add('completed');
+            } else {
+                card.classList.remove('completed');
+            }
+        });
+    }
+
+    function markCompleted(id) {
+        const progress = loadProgress();
+        progress[id] = true;
+        saveProgress(progress);
+        updateProgressUI();
+    }
+
+    function markUncompleted(id) {
+        const progress = loadProgress();
+        progress[id] = false;
+        saveProgress(progress);
+        updateProgressUI();
+    }
+
+    // ===== Modal =====
+    function openModal(id) {
+        const data = knowledgeData[id];
+        if (!data) return;
+
+        const progress = loadProgress();
+        const isCompleted = progress[id] === true;
+
+        let html = `<button class="modal-close" onclick="closeModal()">&times;</button>`;
+        html += `<h2>${data.title}</h2>`;
+        html += `<div class="level">难度：${data.level}</div>`;
+
+        data.blocks.forEach(block => {
+            html += `<div class="content-block">`;
+            if (block.heading) html += `<h3>${block.heading}</h3>`;
+            if (block.text) html += `<p>${block.text}</p>`;
+            if (block.list) {
+                html += `<ul>`;
+                block.list.forEach(item => html += `<li>${item}</li>`);
+                html += `</ul>`;
+            }
+            if (block.code) {
+                html += `<div class="code-block">${block.code}</div>`;
+            }
+            html += `</div>`;
+        });
+
+        html += `<div style="text-align:center; margin-top:1.5rem;">`;
+        if (isCompleted) {
+            html += `<button class="mark-btn done" onclick="markUncompleted('${id}'); openModal('${id}')">&#10003; 已完成 — 点击取消</button>`;
+        } else {
+            html += `<button class="mark-btn learn" onclick="markCompleted('${id}'); openModal('${id}')">标记为已学习</button>`;
+        }
+        html += `</div>`;
+
+        document.getElementById('modalContent').innerHTML = html;
+        document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('modalOverlay').classList.remove('open');
+    }
+
+    // Close modal on overlay click
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('modalOverlay')) closeModal();
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    // ===== Card Click Handlers =====
+    document.querySelectorAll('.card[data-id]').forEach(card => {
+        card.addEventListener('click', () => {
+            openModal(card.dataset.id);
+        });
+    });
+
+    // ===== Tab Filtering =====
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Update active tab
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            const filter = tab.dataset.filter;
+
+            document.querySelectorAll('.section[data-category]').forEach(section => {
+                if (filter === 'all' || section.dataset.category === filter) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+        });
+    });
+
+    // ===== Search =====
+    document.getElementById('searchBox').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase().trim();
+
+        // Reset tab to "all" when searching
+        if (query) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('.nav-tab[data-filter="all"]').classList.add('active');
+        }
+
+        document.querySelectorAll('.card[data-id]').forEach(card => {
+            const title = card.querySelector('.card-title').textContent.toLowerCase();
+            const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+            const tags = card.querySelector('.card-tags')?.textContent.toLowerCase() || '';
+
+            if (!query || title.includes(query) || desc.includes(query) || tags.includes(query)) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        // Hide sections with all cards hidden
+        document.querySelectorAll('.section[data-category]').forEach(section => {
+            const visibleCards = section.querySelectorAll('.card:not(.hidden)');
+            const isConceptOrResource = section.dataset.category === 'all';
+            if (isConceptOrResource) {
+                section.classList.remove('hidden');
+            } else if (visibleCards.length === 0 && query) {
+                section.classList.add('hidden');
+            } else {
+                section.classList.remove('hidden');
+            }
+        });
+    });
+
+    // ===== Init =====
+    updateProgressUI();
+    </script>
+</body>
+</html>
